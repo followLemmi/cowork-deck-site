@@ -4,11 +4,13 @@ The site for [cowork-deck](https://github.com/followLemmi/cowork-deck) — a
 desktop deck for running many Claude Code sessions at once.
 
 Static, built with [Astro](https://astro.build/), deployed to GitHub Pages on
-every push to `main`. No client-side framework and no analytics; the only
-JavaScript that reaches a visitor is one inline block on the install page, which
-marks the download matching their platform and puts a copy button on each
-command. Every other interactive part of the site is a `<details>` element and
-ships no script at all — including the mobile navigation.
+every push to `main`. No client-side framework and no cookies; visits are
+counted by Cloudflare Web Analytics, which stores nothing on the visitor's
+machine. The only JavaScript that reaches a visitor is one inline block on the
+install page, which marks the download matching their platform and puts a copy
+button on each command. Every other interactive part of the site is a
+`<details>` element and ships no script at all — including the mobile
+navigation.
 
 ## Running it
 
