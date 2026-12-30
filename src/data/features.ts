@@ -91,10 +91,10 @@ export const FEATURES: FeatureMeta[] = [
     titleTag: 'Coding agents on a remote machine',
     description:
       'Pair a desktop, a laptop or a server once, by code or over SSH. Agents run where the project is, and one window shows them all. Optional end-to-end encrypted sync.',
-    summary: 'Pair a machine once and work on it from here. Sync projects, memory and conversations if you want to.',
+    summary: 'Pair a machine once, then work on it and update it from here. Sync projects, memory and conversations if you want to.',
     query: 'How do I run coding agents on a remote server?',
     shot: 'machines',
-    alt: 'The Machines page of cowork-deck: a build server this computer reaches, a laptop that reaches this one, and buttons to pair another machine or a phone.',
+    alt: 'The Machines page of cowork-deck: the version each machine has with a button to update everything, a build server this computer reaches, and a laptop that reaches this one.',
   },
   {
     slug: 'scenarios-and-schedules',
