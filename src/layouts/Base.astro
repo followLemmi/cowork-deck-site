@@ -129,5 +129,18 @@ const schemaNodes = schema ? (Array.isArray(schema) ? schema : [schema]) : []
       <slot />
     </main>
     <Footer />
+    {/* Counts visits, with no cookies and nothing stored on the visitor's
+        machine. The token names the site and is public by design. Left out of
+        a local build so that working on a page is not counted. */}
+    {
+      import.meta.env.PROD && (
+        <script
+          is:inline
+          type="module"
+          src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon='{"token": "cb0aa1948a4140e69f8b33f8b1bf9dbf"}'
+        />
+      )
+    }
   </body>
 </html>

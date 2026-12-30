@@ -4,8 +4,10 @@ The site for [cowork-deck](https://github.com/followLemmi/cowork-deck) — a
 free desktop app that runs many Claude Code and Codex agents from one conversation.
 
 Static, built with [Astro](https://astro.build/), deployed to GitHub Pages on every
-push to `main`. No client-side framework, no analytics and no cookies. The only
-JavaScript is inline: a copy button on commands, and a mark on the Linux download.
+push to `main`. No client-side framework and no cookies. Visits are counted by
+Cloudflare Web Analytics, which stores nothing on the visitor's machine. The only
+other JavaScript is inline: a copy button on commands, and a mark on the Linux
+download.
 
 **It describes the version after 0.6.** The gate below refuses to deploy until that
 release exists, so `main` can be merged early and will not go live early.
