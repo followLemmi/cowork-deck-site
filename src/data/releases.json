@@ -1,7 +1,52 @@
 {
-  "fetchedAt": "2026-12-30T12:35:06.177Z",
+  "fetchedAt": "2026-12-30T14:35:40.066Z",
   "repo": "followLemmi/cowork-deck",
   "releases": [
+    {
+      "tag": "v0.7.0",
+      "name": "cowork-deck 0.7.0",
+      "url": "https://github.com/followLemmi/cowork-deck/releases/tag/v0.7.0",
+      "publishedAt": "2026-12-30T14:35:25Z",
+      "prerelease": false,
+      "body": "cowork-deck is a new program under the old name. 0.6 was a deck of terminals. 0.7 is a conversation: you say what you want done, one agent splits it and gives it to others, and you get questions to answer and finished work to accept.\n\n**Coming from 0.6? Read [Upgrading](#upgrading-from-06) first.** The terminal deck is gone.\n\n![The overview page](https://raw.githubusercontent.com/followLemmi/cowork-deck/v0.7.0/docs/images/overview.webp)\n\n## Sessions\n\n- **You talk to one agent.** It makes small changes itself and hands longer work to agents of its own, each in a git worktree on its own branch, as many at once as the machine can take.\n- **Questions are a list, and the work goes on.** Each says what was chosen meanwhile. Only money, deleting for good, releases and messages to other people wait for you.\n- **Finished work is a card:** what changed, pictures, what was checked, and the pull request.\n- **Its agents are a map** with who started whom, and what they write to each other is there to read.\n- **Claude Code and Codex**, signed in as they already are on your machine, or another model server. You choose which model leads, writes and gathers.\n- **Closing the window ends nothing.** Sessions run in a small background service.\n\n![A session and its agents](https://raw.githubusercontent.com/followLemmi/cowork-deck/v0.7.0/docs/images/session.webp)\n\n## Around them\n\n- **Work:** Jira Cloud and GitHub issues on one page, as a list or a board, and a session begun from any of them.\n- **Pull requests, code and a browser** in the window. Point at an element of a page to talk about it.\n- **Automations** by hand or on a schedule, and a journal of what ran.\n- **Memory** for every agent, as Markdown on your disk.\n- **Dictation** in Russian and English, recognised on your own computer (Linux so far).\n- **Your other computers and your phone,** paired by a code, encrypted between them. Sync shares only the projects you choose.\n\nA phone and sync work best, or only, with [servers of your own](https://github.com/followLemmi/cowork-deck/blob/main/docs/own-servers.md), free on Cloudflare. A release leads to nobody's servers.\n\n## Install\n\n**macOS:** download the `.dmg` (`aarch64` for Apple Silicon, `x64` for Intel), drag the app to Applications, then once:\n\n```\nxattr -cr /Applications/cowork-deck.app\n```\n\nThe app is not notarized, so macOS calls the download \"damaged\". This clears the flag.\n\n**Linux:** install the `.deb` or `.rpm`, or `chmod +x` the `.AppImage` and run it.\n\nYou need [Claude Code](https://claude.com/claude-code) or Codex, signed in. `gh` is wanted for GitHub. There is no Windows version.\n\n## Upgrading from 0.6\n\n- **Quit 0.6 before you open this one.** Both use the same files.\n- Projects and memory are kept. The settings folder moves to `dev.coworkdeck`, with a link at its old place.\n- Terminal sessions are listed on the Overview page, and each can go on there.\n- To stay with the terminal deck, choose **Later** when 0.6 offers this version.\n\n## Known limits\n\n- The encryption between machines has had no outside review. See [SECURITY.md](https://github.com/followLemmi/cowork-deck/blob/main/SECURITY.md).\n- Codex and macOS are less tried than Claude Code and Linux. [Tell us](https://github.com/followLemmi/cowork-deck/issues) what breaks.\n",
+      "downloads": [
+        {
+          "id": "macos-arm",
+          "label": "macOS · Apple silicon",
+          "name": "cowork-deck_0.7.0_aarch64.dmg",
+          "url": "https://github.com/followLemmi/cowork-deck/releases/download/v0.7.0/cowork-deck_0.7.0_aarch64.dmg",
+          "size": 32559210
+        },
+        {
+          "id": "macos-intel",
+          "label": "macOS · Intel",
+          "name": "cowork-deck_0.7.0_x64.dmg",
+          "url": "https://github.com/followLemmi/cowork-deck/releases/download/v0.7.0/cowork-deck_0.7.0_x64.dmg",
+          "size": 34866810
+        },
+        {
+          "id": "linux-appimage",
+          "label": "Linux · AppImage",
+          "name": "cowork-deck_0.7.0_amd64.AppImage",
+          "url": "https://github.com/followLemmi/cowork-deck/releases/download/v0.7.0/cowork-deck_0.7.0_amd64.AppImage",
+          "size": 115714552
+        },
+        {
+          "id": "linux-deb",
+          "label": "Linux · Debian and Ubuntu",
+          "name": "cowork-deck_0.7.0_amd64.deb",
+          "url": "https://github.com/followLemmi/cowork-deck/releases/download/v0.7.0/cowork-deck_0.7.0_amd64.deb",
+          "size": 42025558
+        },
+        {
+          "id": "linux-rpm",
+          "label": "Linux · Fedora and RHEL",
+          "name": "cowork-deck-0.7.0-1.x86_64.rpm",
+          "url": "https://github.com/followLemmi/cowork-deck/releases/download/v0.7.0/cowork-deck-0.7.0-1.x86_64.rpm",
+          "size": 42025232
+        }
+      ]
+    },
     {
       "tag": "v0.6.0",
       "name": "cowork-deck v0.6.0",
