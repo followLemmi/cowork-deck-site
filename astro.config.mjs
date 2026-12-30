@@ -12,6 +12,13 @@ export default defineConfig({
   site: SITE_URL,
   trailingSlash: 'always',
   build: { format: 'directory' },
+  /* Pages of the terminal deck of 0.6 whose addresses are known to search engines. */
+  redirects: {
+    '/features/task-board/': '/features/jira-and-github-issues/',
+    '/features/github-issues-and-pull-requests/': '/features/jira-and-github-issues/',
+    '/features/settings-sync/': '/features/several-computers/',
+    '/design/': '/',
+  },
   integrations: [
     sitemap({
       // Pages that exist for machines, not for search results — plus the

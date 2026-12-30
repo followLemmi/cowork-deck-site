@@ -26,11 +26,9 @@ function walk(dir) {
  * instead — the release data is regenerated from GitHub on every build, so this
  * gate cannot pass until the release actually exists.
  *
- * To describe a feature before its release, give it `arrivingIn` in
- * `features.ts` and keep it out of the JSON-LD `featureList`; every surface then
- * marks it unshipped on its own. */
+ * The whole site describes the version after 0.6, so one line of it stands for all. */
 const GATED_FEATURES = [
-  { needle: 'project memory', since: '0.6.0' },
+  { needle: 'you talk to one agent', since: '0.7.0' },
 ]
 
 function parseVersion(tag) {
@@ -86,7 +84,8 @@ function checkReleaseGate() {
 }
 
 const files = walk(DIST)
-const pages = files.filter((f) => f.endsWith('.html'))
+/* A page that only sends on to another has nothing to check. */
+const pages = files.filter((f) => f.endsWith('.html') && !readFileSync(f, 'utf8').includes('http-equiv="refresh"'))
 const descriptions = new Map()
 const titles = new Map()
 
@@ -145,7 +144,7 @@ for (const file of pages) {
     if (!found && !isDir) problems.push(`${route}: broken internal link to ${href}`)
   }
 
-  for (const src of html.matchAll(/(?:src|content)="(\/(?:img|og)\/[^"]+)"/g)) {
+  for (const src of html.matchAll(/(?:src|srcset|content)="(?:https:\/\/coworkdeck\.dev)?(\/(?:img|og)\/[^"]+)"/g)) {
     if (!existsSync(join(DIST, src[1]))) problems.push(`${route}: missing asset ${src[1]}`)
   }
 }

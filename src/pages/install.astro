@@ -1,310 +1,86 @@
 ---
 import Base from '../layouts/Base.astro'
+import Copy from '../components/Copy.astro'
 import { SITE } from '../data/site'
-import { breadcrumbs, faqPage } from '../data/schema'
+import { breadcrumbs } from '../data/schema'
 import data from '../data/releases.json'
 
 const latest = data.releases.find((r) => !r.prerelease) ?? data.releases[0]
-const mac = latest?.downloads.filter((d) => d.id.startsWith('macos')) ?? []
-const linux = latest?.downloads.filter((d) => d.id.startsWith('linux')) ?? []
-const mb = (bytes: number) => `${(bytes / 1024 / 1024).toFixed(1)} MB`
-
-/* The two questions that stop an install, answered on the page that installs.
-   Both are in the FAQPage node as well, because both are searched for by
-   people who have already downloaded and hit the wall. */
-const installFaq = [
-  {
-    q: 'macOS says cowork-deck “is damaged and can’t be opened”. What is wrong?',
-    a: 'Nothing is damaged. The app is not notarized — there is no paid Apple Developer account behind the project — so macOS quarantines the download instead of checking a signature. Clear the flag once with: xattr -cr /Applications/cowork-deck.app, or use System Settings → Privacy & Security → Open Anyway.',
-  },
-  {
-    q: 'Is there a Windows build of cowork-deck?',
-    a: 'Not a published one yet. Windows works, but it means building from source: install Node.js, a Rust toolchain and the Tauri v2 prerequisites, then run npm install and npm run tauri build.',
-  },
-]
-
-const howTo = {
-  '@context': 'https://schema.org',
-  '@type': 'HowTo',
-  name: 'Install cowork-deck',
-  description:
-    'Install cowork-deck on macOS or Linux and run your first Claude Code session in it.',
-  totalTime: 'PT5M',
-  tool: [{ '@type': 'HowToTool', name: 'Claude Code' }],
-  step: [
-    {
-      '@type': 'HowToStep',
-      name: 'Install Claude Code',
-      text: 'Install Claude Code and log in. cowork-deck runs the claude binary already on your machine; it does not bundle one.',
-      url: `${SITE.url}/install/#claude-code`,
-    },
-    {
-      '@type': 'HowToStep',
-      name: 'Download the bundle for your platform',
-      text: 'A .dmg for macOS on Apple silicon or Intel, or an AppImage, .deb or .rpm for Linux.',
-      url: `${SITE.url}/install/#download`,
-    },
-    {
-      '@type': 'HowToStep',
-      name: 'Clear the quarantine flag on macOS',
-      text: 'The app is not notarized, so run xattr -cr /Applications/cowork-deck.app once after moving it to Applications.',
-      url: `${SITE.url}/install/#gatekeeper`,
-    },
-    {
-      '@type': 'HowToStep',
-      name: 'Point a workspace at a project folder',
-      text: 'Create a workspace, choose the folder, and start the first session in it.',
-      url: `${SITE.url}/install/#first-run`,
-    },
-  ],
-}
+const mb = (bytes: number) => `${(bytes / 1024 / 1024).toFixed(0)} MB`
+const groups = [
+  { name: 'macOS', files: latest?.downloads.filter((d) => d.id.startsWith('macos')) ?? [] },
+  { name: 'Linux', files: latest?.downloads.filter((d) => d.id.startsWith('linux')) ?? [] },
+].filter((g) => g.files.length)
 ---
 
 <Base
-  title="Download and install cowork-deck"
-  description="Download cowork-deck for macOS or Linux, or build it for Windows from source. Free, MIT-licensed, no account — it runs the Claude Code you already have."
-  schema={[
-    howTo,
-    faqPage(installFaq),
-    breadcrumbs([
-      { name: 'cowork-deck', path: '/' },
-      { name: 'Install', path: '/install/' },
-    ]),
-  ]}
+  title="Download cowork-deck for macOS and Linux"
+  description="Download cowork-deck for macOS (Apple silicon and Intel) or Linux (AppImage, deb, rpm). Free, MIT-licensed, no account. What you need and how to begin."
+  schema={breadcrumbs([{ name: 'cowork-deck', path: '/' }, { name: 'Install', path: '/install/' }])}
 >
   <div class="wrap">
     <div class="phead">
-      <p class="eyebrow">Install{latest && <> · {latest.tag}</>}</p>
       <h1 class="h1--page">Download cowork-deck</h1>
-      <p class="lede">
-        Free and MIT-licensed. No account, no key, no subscription of its own —
-        it runs the <code>claude</code> you already have.
-      </p>
+      <p class="lede">{latest && <>Version {latest.tag.replace(/^v/, '')}. </>}Free, with no account and no key of its own.</p>
     </div>
-  </div>
 
-  <section class="section" style="padding-top: 0">
-    <div class="wrap">
-      <div class="note" id="claude-code" style="margin-top: 0">
-        <p class="note__label">Before you start</p>
-        <p>
-          <strong>Claude Code</strong>, installed and logged in. If
-          <code>claude</code> is not on your <code>PATH</code>, the app says so on
-          startup, and <code>COWORK_CLAUDE_PATH</code> pins the one you mean.
-        </p>
-        <p>
-          <strong>The GitHub CLI</strong>, optionally — only for the account
-          bindings, the boards that read issues, and the pull requests. Without
-          it, everything else still works.
-        </p>
-      </div>
-
-      <h2 id="download" style="margin-top: clamp(2.5rem, 5vw, 3.5rem)">Downloads</h2>
-
-      {!latest && (
-        <p>
-          The download list could not be built at deploy time. Everything is on
-          <a href={SITE.releases} rel="noopener">the releases page</a>.
-        </p>
-      )}
-
-      {mac.length > 0 && (
+    <div class="prose" style="max-width: 760px">
+      {!latest && <p>Everything is on <a href={SITE.releases} rel="noopener">the releases page</a>.</p>}
+      {groups.map((g) => (
         <>
-          <h3 style="margin-top: 2rem">macOS</h3>
+          <h2 id={g.name.toLowerCase()} style={g === groups[0] ? 'margin-top: 0' : ''}>{g.name}</h2>
           <ul class="dl">
-            {mac.map((d) => (
+            {g.files.map((d) => (
               <li>
                 <a class="dl__link" href={d.url} rel="noopener" data-platform={d.id}>
-                  <span class="dl__label">{d.label}</span>
-                  <span class="dl__meta">{d.name} · {mb(d.size)}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-          <p class="dl__after">
-            Then read <a href="#gatekeeper">the Gatekeeper note</a> — you will
-            need it, and it is not a sign that anything is wrong.
-          </p>
-        </>
-      )}
-
-      {linux.length > 0 && (
-        <>
-          <h3 style="margin-top: 2.5rem">Linux</h3>
-          <ul class="dl">
-            {linux.map((d) => (
-              <li>
-                <a class="dl__link" href={d.url} rel="noopener" data-platform={d.id}>
-                  <span class="dl__label">{d.label}</span>
-                  <span class="dl__meta">{d.name} · {mb(d.size)}</span>
+                  <span class="dl__label">{d.label.split(' · ')[1]}</span>
+                  <span class="dl__meta">{d.name}, {mb(d.size)}</span>
                 </a>
               </li>
             ))}
           </ul>
         </>
-      )}
+      ))}
+      <p class="fine"><a href={SITE.releases} rel="noopener">All releases on GitHub</a>, or <a href="/changelog/">what changed in each</a>.</p>
 
-      <h3 style="margin-top: 2.5rem">Windows</h3>
-      <p>
-        No published bundle yet. It builds and runs — see
-        <a href="#source">building from source</a> — but nobody should read a
-        download button that produces an untested binary.
-      </p>
-
-      <p class="dl__after">
-        Older versions, checksums and release notes:
-        <a href={SITE.releases} rel="noopener">all releases on GitHub</a> ·
-        <a href="/changelog/">changelog</a>
-      </p>
-    </div>
-  </section>
-
-  <section class="section section--tight" id="gatekeeper">
-    <div class="wrap">
-      <div class="note note--waiting" style="margin-top: 0">
+      <div class="note" id="gatekeeper">
         <p class="note__label">macOS says the app “is damaged”</p>
-        <p>
-          <strong>It is not.</strong> That wording is Gatekeeper's, and what it
-          actually means is that the app is not notarized: there is no paid Apple
-          Developer account behind this project, so macOS quarantines the
-          download rather than checking a signature. Clear the flag once:
-        </p>
-        <div class="code">
-          <pre><code>xattr -cr /Applications/cowork-deck.app</code></pre>
-        </div>
-        <p>
-          System Settings → Privacy &amp; Security → <em>Open Anyway</em> is the
-          same decision through the UI.
-        </p>
-        <p>
-          And if you would rather not clear a flag Apple put on a stranger's
-          binary — fair. Everything in the bundle is in
-          <a href={SITE.repo} rel="noopener">the public repository</a>, and
-          <code>npm run tauri build</code> produces the same app from source.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="first-run">
-    <div class="wrap">
-      <div class="section__head">
-        <p class="eyebrow">The first run</p>
-        <h2>Three steps, and none of them is an account.</h2>
+        <p>It is not. It is not notarized, because there is no paid Apple Developer account behind the project, and macOS words it that way. Move the app to Applications and clear the flag once:</p>
+        <div class="code"><pre><code>xattr -cr /Applications/cowork-deck.app</code></pre></div>
+        <p>Or use System Settings, Privacy &amp; Security, <b>Open Anyway</b>. If you would rather not do that to a stranger's program, <a href="#source">build it yourself</a> from the same source.</p>
       </div>
 
+      <h2 id="needs">What you need</h2>
+      <ul>
+        <li><a href="https://code.claude.com/docs/en/setup" rel="noopener">Claude Code</a> or <a href="https://developers.openai.com/codex/cli/" rel="noopener">Codex</a>, installed and signed in. cowork-deck uses the one on your machine.</li>
+        <li>git, and for GitHub issues and pull requests the <a href="https://cli.github.com/" rel="noopener">GitHub CLI</a>, signed in.</li>
+      </ul>
+
+      <h2 id="first-run">The first session</h2>
       <ol class="steps">
-        <li data-step="01">
-          <strong>Create a workspace</strong> and point it at a project folder.
-        </li>
-        <li data-step="02">
-          <strong>Start a session in it.</strong> That is a real
-          <code>claude</code> in a PTY, in that folder.
-        </li>
-        <li data-step="03">
-          <strong>Everything else is optional</strong> and off until you turn it
-          on: the GitHub binding, the board, scenarios, schedules, and sync.
-        </li>
+        <li><b>Add a project.</b> Choose a folder on your computer, or clone a repository.</li>
+        <li><b>Press New session</b> and write what you want done. Several things in one message are fine.</li>
+        <li><b>Say how much its agents may do.</b> You are asked once for each project, and can change it later.</li>
+        <li><b>Go and do something else.</b> The Overview page has what needs you. To take it with you, <a href="/features/claude-code-from-your-phone/">pair your phone</a>.</li>
       </ol>
+      <p>Nothing else has to be set up. A second computer and sync are described in <a href="/guides/own-servers/">the guide to your own servers</a>.</p>
 
-      <p>
-        Two environment variables, both optional:
-        <code>COWORK_CLAUDE_PATH</code> pins a <code>claude</code> that is not on
-        <code>PATH</code>, and <code>COWORK_GH_PATH</code> does the same for
-        <code>gh</code>.
-      </p>
-    </div>
-  </section>
-
-  <section class="section" id="source">
-    <div class="wrap">
-      <div class="section__head">
-        <p class="eyebrow">Building from source</p>
-        <h2>Needed on Windows, and the honest option anywhere.</h2>
-      </div>
-
-      <div class="prose">
-        <p>
-          You will want <a href="https://nodejs.org/" rel="noopener">Node.js</a>
-          and npm, a <a href="https://rustup.rs/" rel="noopener">Rust
-          toolchain</a>, the
-          <a href="https://v2.tauri.app/start/prerequisites/" rel="noopener"
-            >Tauri v2 system dependencies</a
-          >, and Claude Code itself.
-        </p>
-
-        <div class="code">
-          <pre><code>git clone https://github.com/followLemmi/cowork-deck.git
+      <h2 id="source">Build it yourself</h2>
+      <p>You need <a href="https://nodejs.org/" rel="noopener">Node.js</a>, a <a href="https://rustup.rs/" rel="noopener">Rust toolchain</a> and <a href="https://v2.tauri.app/start/prerequisites/" rel="noopener">what Tauri needs</a> on your system.</p>
+      <div class="code"><pre><code>git clone https://github.com/followLemmi/cowork-deck.git
 cd cowork-deck
 npm install
-npm run tauri dev      # hot reload
-npm run tauri build    # a release bundle for this platform</code></pre>
-        </div>
-
-        <p>
-          In a fresh clone, run
-          <code>npm install &amp;&amp; npm run build &amp;&amp; npm run stage:reporter</code>
-          once before <code>cargo test</code>: neither <code>dist/</code> nor
-          <code>src-tauri/binaries/</code> is in git, and Tauri's build script
-          fails without them.
-        </p>
-
-        <h2 id="uninstall">Uninstalling</h2>
-        <p>
-          Delete the app. Settings live in your platform's ordinary config
-          directory and your boards are markdown files in folders you chose —
-          nothing is hidden anywhere else, and nothing was sent anywhere.
-        </p>
-      </div>
+npm run tauri build</code></pre></div>
     </div>
-  </section>
-
+    <div class="out" style="padding-top: 0"></div>
+  </div>
+  <Copy />
   <script is:inline>
-    /* The only JavaScript on the site, and it is on this page because this is
-       the only page where it saves anyone anything. Two jobs, both progressive
-       enhancement: with the script blocked, every download is still listed and
-       labelled, and every command is still selectable by hand. */
     ;(function () {
-      /* Mark the download that matches the visitor's platform. */
-      var p = navigator.platform || ''
-      var ua = navigator.userAgent || ''
-      var id = null
-      if (/Mac/.test(p)) {
-        /* Apple silicon Macs report as Intel in the UA string; there is no
-           honest tell, so an arm hint is required rather than assumed. Being
-           wrong costs nothing: both .dmg files stay visible either way. */
-        id = /arm|Apple/i.test(ua) ? 'macos-arm' : null
-      } else if (/Linux/.test(p) && !/Android/.test(ua)) {
-        id = 'linux-appimage'
-      }
-      if (id) {
-        var hit = document.querySelector('[data-platform="' + id + '"]')
-        if (hit) hit.setAttribute('data-detected', 'true')
-      }
-
-      /* A copy button on each command, so nobody has to select a shell line by
-         dragging across it on a phone. */
-      if (!navigator.clipboard) return
-      Array.prototype.forEach.call(document.querySelectorAll('.code'), function (block) {
-        var pre = block.querySelector('pre')
-        if (!pre) return
-        var button = document.createElement('button')
-        button.type = 'button'
-        button.className = 'code__copy'
-        button.textContent = 'copy'
-        button.setAttribute('aria-label', 'Copy this command')
-        button.addEventListener('click', function () {
-          navigator.clipboard.writeText(pre.innerText).then(function () {
-            button.textContent = 'copied'
-            button.setAttribute('data-copied', 'true')
-            window.setTimeout(function () {
-              button.textContent = 'copy'
-              button.removeAttribute('data-copied')
-            }, 1600)
-          })
-        })
-        block.appendChild(button)
-      })
+      /* A Mac does not say which chip it has, so both of its files stay unmarked. */
+      if (!/Linux/.test(navigator.platform) || /Android/.test(navigator.userAgent)) return
+      var hit = document.querySelector('[data-platform="linux-appimage"]')
+      if (hit) hit.setAttribute('data-detected', '')
     })()
   </script>
 </Base>

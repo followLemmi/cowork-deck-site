@@ -1,60 +1,49 @@
-/* One place for every fact the pages and the structured data both assert.
- *
- * The rule that keeps this honest: nothing here is written twice. A page that
- * needs the repository URL, the licence or the supported platforms reads it
- * from this module, and so does the JSON-LD in the layout — so a page and the
- * machine-readable description of that page cannot disagree. */
+/* One place for every fact the pages and the structured data both assert, so that a
+ * page and the machine-readable description of it cannot disagree. */
 
 export const SITE = {
   url: 'https://coworkdeck.dev',
   name: 'cowork-deck',
-  /* The one-line answer to "what is this", reused as the default meta
-     description and as the JSON-LD `description`. Kept under 155 characters so
-     search results do not truncate it. */
-  tagline: 'A desktop deck for running Claude Code sessions in parallel',
+  tagline: 'Many coding agents, one conversation',
+  /* Under 155 characters, so that a search result does not cut it. */
   description:
-    'Run Claude Code sessions in parallel in one window. Every tile is a real terminal with live state, and every workspace gets its own GitHub account.',
-  /* The one sentence that names the product and its category together, used
-     verbatim everywhere it fits and never reworded.
-
-     The reason it is a constant rather than a style choice: a model learns what
-     a name means from repeated co-occurrence of that exact string with a stable
-     descriptor. Varying the phrasing for freshness splits the association
-     across several weaker ones. Anthropic ships a product called Claude Cowork,
-     so this name starts from a deficit and cannot afford the split. */
+    'Free, open-source desktop app that runs Claude Code and Codex agents in parallel from one conversation. Follow and answer them from your phone, too.',
+  /* The one sentence that names the product and its category. Used word for word
+     wherever it fits: Anthropic has a product called Claude Cowork, and a name that
+     close is only told apart by the same description each time. */
   oneLiner:
-    'cowork-deck is a desktop app for running many Claude Code sessions in parallel.',
+    'cowork-deck is a free, open-source desktop app that runs many Claude Code and Codex agents from one conversation.',
   repo: 'https://github.com/followLemmi/cowork-deck',
   releases: 'https://github.com/followLemmi/cowork-deck/releases',
   issues: 'https://github.com/followLemmi/cowork-deck/issues',
-  latestReleaseUrl: 'https://github.com/followLemmi/cowork-deck/releases/latest',
   license: 'MIT',
   licenseUrl: 'https://github.com/followLemmi/cowork-deck/blob/main/LICENSE',
-  author: {
-    name: 'followLemmi',
-    url: 'https://github.com/followLemmi',
-  },
-  platforms: ['macOS', 'Linux'],
-  /* Windows has no published bundle yet; saying so is more useful than a badge
-     that implies one exists. */
-  platformsFromSource: ['Windows'],
+  author: { name: 'followLemmi', url: 'https://github.com/followLemmi' },
 } as const
+
+export const doc = (path: string) => `${SITE.repo}/blob/main/${path}`
 
 export const NAV = [
   { href: '/features/', label: 'Features' },
-  { href: '/install/', label: 'Install' },
-  { href: '/design/', label: 'Design' },
-  { href: '/changelog/', label: 'Changelog' },
+  { href: '/guides/', label: 'Guides' },
   { href: '/faq/', label: 'FAQ' },
+  { href: '/changelog/', label: 'Changelog' },
 ] as const
 
-export type Feature = {
-  slug: string
-  title: string
-  /* The <title> for the feature's own page; longer and more literal than the
-     card title, because it is competing in a search result rather than on a
-     grid. */
-  pageTitle: string
-  summary: string
-  image?: { src: string; alt: string }
-}
+export const GUIDES = [
+  {
+    slug: 'claude-code-git-worktrees',
+    title: 'Run Claude Code in parallel with git worktrees',
+    summary: 'The commands, what to do about ports, databases and .env files, and where it gets tiring.',
+  },
+  {
+    slug: 'compare',
+    title: 'Ways to run several Claude Code agents',
+    summary: 'Terminals, tmux, subagents, Remote Control and cowork-deck: what each is good at.',
+  },
+  {
+    slug: 'own-servers',
+    title: 'Run your own relay and sync server',
+    summary: 'Free on Cloudflare, about five minutes, one command. For your phone and your other computers.',
+  },
+] as const

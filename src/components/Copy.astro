@@ -1,0 +1,23 @@
+---
+/* A copy button on each command. Without the script the command is still selectable. */
+---
+<script is:inline>
+  ;(function () {
+    if (!navigator.clipboard) return
+    document.querySelectorAll('.code').forEach(function (block) {
+      var pre = block.querySelector('pre')
+      var button = document.createElement('button')
+      button.type = 'button'
+      button.className = 'code__copy'
+      button.textContent = 'Copy'
+      button.setAttribute('aria-label', 'Copy this command')
+      button.addEventListener('click', function () {
+        navigator.clipboard.writeText(pre.innerText).then(function () {
+          button.textContent = 'Copied'
+          setTimeout(function () { button.textContent = 'Copy' }, 1600)
+        })
+      })
+      block.appendChild(button)
+    })
+  })()
+</script>

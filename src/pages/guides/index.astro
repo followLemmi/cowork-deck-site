@@ -1,0 +1,20 @@
+---
+import Base from '../../layouts/Base.astro'
+import { GUIDES } from '../../data/site'
+import { breadcrumbs } from '../../data/schema'
+---
+<Base
+  title="Guides to parallel coding agents"
+  description="How to run Claude Code in parallel with git worktrees, which tool fits which way of working, and how to run your own relay and sync server for free."
+  schema={breadcrumbs([{ name: 'cowork-deck', path: '/' }, { name: 'Guides', path: '/guides/' }])}
+>
+  <div class="wrap">
+    <div class="phead">
+      <h1 class="h1--page">Guides</h1>
+      <p class="lede">The first two are useful whether you use cowork-deck or not.</p>
+    </div>
+    <div class="flist more" style="margin-top: 0">
+      {GUIDES.map((g) => <a class="fitem" href={`/guides/${g.slug}/`}><h2 style="margin: 0">{g.title}</h2><p>{g.summary}</p></a>)}
+    </div>
+  </div>
+</Base>

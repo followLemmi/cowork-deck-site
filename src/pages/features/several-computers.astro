@@ -1,0 +1,28 @@
+---
+import Feature from '../../layouts/Feature.astro'
+---
+<Feature slug="several-computers">
+  <h2>Work where the project is</h2>
+  <p>A strong desktop at home, a laptop on the way, a server with the data: pair them once, and one window shows the sessions of all of them. An agent runs on the machine that has the project, with its files, its containers and its accounts, and goes on when your laptop is closed.</p>
+  <h2>Pairing</h2>
+  <ul>
+    <li><b>By code.</b> One machine shows it, the other takes it.</li>
+    <li><b>Over SSH.</b> Choose a host from your SSH config, and cowork-deck copies itself there, keeps itself running, and pairs. The machine needs no window.</li>
+  </ul>
+  <p>Machines find each other by key, from any network. No port is opened. The connection is direct where it can be, and through a relay that cannot read it where it cannot.</p>
+  <h2>Sync, if you want it</h2>
+  <p>Pairing lets you reach a machine that is on. Sync is for when it is off: the same projects, memory and conversations on each computer. It is off until you choose a project, and other projects stay where they are, which keeps work and private things apart.</p>
+  <p>Everything is encrypted on your computer before it leaves, file names included. Tokens and secrets are never synced. Lose every computer and the recovery key, and nobody can bring the data back.</p>
+  <h2>What it needs</h2>
+  <div class="tblwrap">
+    <table>
+      <thead><tr><th scope="col">For</th><th scope="col">Server</th></tr></thead>
+      <tbody>
+        <tr><td>One computer</td><td>None</td></tr>
+        <tr><td>Another computer or a phone</td><td>None. A relay of your own is faster than the public ones</td></tr>
+        <tr><td>Sync</td><td>One of your own, free on Cloudflare</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><a href="/guides/own-servers/">The guide to your own servers</a> takes about five minutes to follow.</p>
+</Feature>

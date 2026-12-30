@@ -1,0 +1,24 @@
+---
+/* The idea of the app in one picture: a message, and the agents it became. */
+const jobs = [
+  { is: 'done', icon: 'M4 10.5l4 4 8-9', title: 'Prices with a comma', now: 'Merged in #311, with pictures of before and after' },
+  { is: 'wait', icon: 'M10 3a7 7 0 100 14 7 7 0 000-14zM10 6.6v4M10 13.3v.1', title: 'Send a receipt again', now: 'Asks: may it go to another address? Meanwhile: only to the same one' },
+  { is: 'work', icon: 'M10 3a7 7 0 107 7', title: 'Say what is wrong with an empty invoice', now: 'Running its tests in a worktree of its own' },
+]
+---
+<div class="split">
+  <p class="split__said">Prices need a comma in Germany. People should be able to get a receipt again. And an empty invoice opens a blank page, say what is wrong there.</p>
+  <svg class="split__lines" viewBox="0 0 100 300" preserveAspectRatio="none" aria-hidden="true">
+    <path class="was" d="M2 150C60 150 40 48 98 48" />
+    <path class="asks" d="M2 150H98" />
+    <path d="M2 150C60 150 40 252 98 252" />
+  </svg>
+  <ul class="split__jobs">
+    {jobs.map((j, n) => (
+      <li class={`is-${j.is}`} style={`--n:${n}`}>
+        <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d={j.icon} /></svg>
+        <b>{j.title}</b><span>{j.now}</span>
+      </li>
+    ))}
+  </ul>
+</div>

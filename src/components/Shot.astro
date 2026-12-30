@@ -1,0 +1,14 @@
+---
+/* A picture of the app in the reader's own theme. `public/img` has each in both. */
+import sharp from 'sharp'
+interface Props { name: string; alt: string; first?: boolean; caption?: string }
+const { name, alt, first = false, caption } = Astro.props
+const { width, height } = await sharp(`public/img/${name}-light.webp`).metadata()
+---
+<figure class:list={['shot', width! > 1000 && 'shot--wide']}>
+  <picture>
+    <source srcset={`/img/${name}-dark.webp`} media="(prefers-color-scheme: dark)" />
+    <img src={`/img/${name}-light.webp`} {alt} {width} {height} loading={first ? 'eager' : 'lazy'} fetchpriority={first ? 'high' : undefined} />
+  </picture>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
