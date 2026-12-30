@@ -31,17 +31,9 @@ const fmt = (iso: string) =>
 >
   <div class="wrap">
     <div class="phead">
-      <p class="eyebrow">Changelog</p>
       <h1 class="h1--page">What has shipped</h1>
-      <p class="lede">
-        Every release, with the reasoning rather than a list of commit subjects.
-        Also an <a href="/rss.xml">RSS feed</a>, if you would rather be told.
-      </p>
+      <p class="lede">Every release, with what changed and why. There is an <a href="/rss.xml">RSS feed</a> too.</p>
     </div>
-
-    {/* A dated list on hairlines, with the date in its own mono gutter. Seven
-        release cards would say these are seven of the same size, and they are
-        not — one of them was a single cherry-picked fix. */}
     <ol class="releases">
       {releases.map((r) => (
         <li class="release">

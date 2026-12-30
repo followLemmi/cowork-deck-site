@@ -1,0 +1,51 @@
+---
+import Guide from '../../layouts/Guide.astro'
+const faq = [
+  { q: 'Can two Claude Code sessions work in the same folder?', a: 'They can, but each sees the other’s half-finished edits, tests fail for reasons neither caused, and commits mix. Give every session that changes code a worktree of its own. Sessions that only read can share one.' },
+  { q: 'How many parallel Claude Code sessions make sense?', a: 'By hand, two to four is where most people stop, because you have to remember what each is doing. The computer sets the other limit: test runs and builds take far more memory than the agents themselves. The limits of your Claude plan are shared by all sessions.' },
+  { q: 'Do git worktrees share branches?', a: 'Yes. All worktrees of a repository share its history and branches, and one branch can be checked out in only one worktree at a time.' },
+]
+---
+<Guide
+  slug="claude-code-git-worktrees"
+  titleTag="Claude Code in parallel with git worktrees"
+  description="Run several Claude Code sessions at once without conflicts: claude --worktree, plain git commands, .env files, ports and databases, and how to clean up after."
+  lede="Several Claude Code sessions can work on one repository at once if each has its own copy of the files. Git worktrees are that copy, and take one command."
+  faq={faq}
+>
+  <h2>The short way</h2>
+  <p>Claude Code makes a worktree itself. Open a terminal for each task and give it a name:</p>
+  <div class="code"><pre><code>claude --worktree comma-prices
+claude --worktree resend-receipt</code></pre></div>
+  <p>Each session gets a folder under <code>.claude/worktrees/</code> and a branch named <code>worktree-comma-prices</code> and so on, begun from the default branch of your remote. Add <code>.claude/worktrees/</code> to <code>.gitignore</code>. When you leave a session whose copy has changes, it asks whether to keep it.</p>
+
+  <h2>With plain git</h2>
+  <p>This works with any agent, Codex included:</p>
+  <div class="code"><pre><code>git worktree add ../shop-comma-prices -b comma-prices origin/main
+cd ../shop-comma-prices
+npm install
+claude</code></pre></div>
+  <p>And once the pull request is merged:</p>
+  <div class="code"><pre><code>git worktree remove ../shop-comma-prices
+git branch -d comma-prices
+git worktree list</code></pre></div>
+
+  <h2>What a worktree does not have</h2>
+  <h3>Files that git ignores</h3>
+  <p>A new worktree has no <code>.env</code> and no <code>node_modules</code>. For copies that Claude Code makes, name what to bring along in a file called <code>.worktreeinclude</code> at the root of the project:</p>
+  <div class="code"><pre><code>.env
+.env.local</code></pre></div>
+  <p>Ignored files do not count as work. Removing a worktree deletes them, so keep nothing there that is nowhere else.</p>
+  <h3>Ports of its own</h3>
+  <p>Two copies of the same dev server want the same port. Give each its own, for example with <code>PORT=3001 npm run dev</code>, and tell the agent which.</p>
+  <h3>A database of its own</h3>
+  <p>Two branches with different migrations will break one database. Use one database per worktree, or a container per worktree with its own compose project:</p>
+  <div class="code"><pre><code>docker compose -p comma-prices up -d</code></pre></div>
+
+  <h2>Choosing tasks that go together</h2>
+  <p>Worktrees keep files apart, not decisions. Two agents that change the same module still meet at the merge. Run tasks side by side that touch different places, and put the ones that touch the same place in a row.</p>
+
+  <h2>Where it gets tiring</h2>
+  <p>The commands are easy. What wears you out is the rest: splitting the work, remembering which terminal waits for an answer, and tidying up afterwards. That is the part <a href="/features/multiple-claude-code-sessions/">cowork-deck does for you</a>: you write what you want in one conversation, each task gets a prepared worktree, and questions and finished pull requests come to one page.</p>
+  <p class="fine">Commands checked against <a href="https://code.claude.com/docs/en/worktrees" rel="noopener">Claude Code's documentation</a> in December 2026.</p>
+</Guide>

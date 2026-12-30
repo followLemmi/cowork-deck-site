@@ -1,0 +1,40 @@
+---
+import Guide from '../../layouts/Guide.astro'
+---
+<Guide
+  slug="compare"
+  titleTag="Ways to run several Claude Code agents"
+  description="Terminal tabs, tmux, Claude Code’s own subagents, Remote Control or an app such as cowork-deck: what each does well when you run several coding agents at once."
+  lede="They answer different needs, and some of them go together. This is written by the people who make cowork-deck, so read the part about it with that in mind."
+>
+  <h2>In short</h2>
+  <div class="tblwrap">
+    <table>
+      <thead><tr><th scope="col">If you</th><th scope="col">Use</th></tr></thead>
+      <tbody>
+        <tr><td>Do one thing at a time</td><td>Claude Code or Codex in a terminal. Nothing here is better at that</td></tr>
+        <tr><td>Do two or three things and like terminals</td><td>tmux with <a href="/guides/claude-code-git-worktrees/">a git worktree for each</a></td></tr>
+        <tr><td>Want one large task done faster</td><td>Claude Code's own subagents</td></tr>
+        <tr><td>Want to look at one Claude session from your phone</td><td>Claude Code's Remote Control</td></tr>
+        <tr><td>Have many tasks, and want to be asked and not to watch</td><td>cowork-deck</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Terminal tabs and tmux</h2>
+  <p>Free, everywhere, and they survive a closed window if you use tmux. You split the work, make the worktrees, and look into each pane to see whether it waits. Past three or four panes, remembering becomes the work.</p>
+
+  <h2>Claude Code's subagents</h2>
+  <p>A session can start helpers, and each can have a worktree. They belong to that session and report to it, which suits one task with parts. They are less suited to ten unrelated tasks over a week, because everything lives in one conversation, and its context fills up.</p>
+
+  <h2>Claude Code's Remote Control</h2>
+  <p>Shows sessions that run on your computer in the Claude app and on the web. It needs a paid Claude plan, does not work with API keys, passes through Anthropic's API and keeps the transcript there while it is connected. It is Claude Code only. For following one session on the way home it is the simplest there is. <a href="https://code.claude.com/docs/en/remote-control" rel="noopener">Its documentation</a>.</p>
+
+  <h2>Apps with a workspace for each agent</h2>
+  <p>There are many good ones, open source and not. Most give you a list of workspaces, each with an agent and a worktree, and you start and speak to each. If you want to steer every agent yourself, that is the better shape.</p>
+
+  <h2>cowork-deck</h2>
+  <p>You speak to one agent, and it hands out the work. Tasks, questions and decisions are kept by the app and not in a context, so a session can go on for weeks. Agents do not stop at a question. You follow it on your phone and across your computers, with no account.</p>
+  <p>What it does not have: Windows, a hosted version, agents other than Claude Code and Codex, or a company that answers the phone. More agents also use up the limits of your plan faster, here as anywhere.</p>
+  <p class="fine">What is said of Claude Code was checked against its documentation in December 2026. If something here is wrong or out of date, please <a href="https://github.com/followLemmi/cowork-deck/issues" rel="noopener">open an issue</a>.</p>
+</Guide>

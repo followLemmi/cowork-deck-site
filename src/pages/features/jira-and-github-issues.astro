@@ -1,0 +1,18 @@
+---
+import Feature from '../../layouts/Feature.astro'
+import Shot from '../../components/Shot.astro'
+---
+<Feature slug="jira-and-github-issues">
+  <h2>Your tracker, without the browser tab</h2>
+  <p>Jira Cloud projects and GitHub repositories are on one page. Look at them as a list or a board, filter by the fields your team uses, search in words or in JQL, and keep a filter you need again. Epics and milestones show how many of their parts are done.</p>
+  <h2>From an issue to an agent</h2>
+  <p>Give an issue to a session with one press, or select several and give them all. The agents read the description, the comments and what is attached, and do what it says.</p>
+  <p>Nothing starts by itself. An issue is worked on because you handed it over.</p>
+  <h2>And back as a pull request</h2>
+  <Shot name="pull-request" alt="A pull request in cowork-deck: its description, checks passed and approved, the changed files with their diff, and buttons to close or merge it." />
+  <p>The Pull requests page has the checks, the reviews and the diff. You merge exactly the commit you looked at: if something was pushed meanwhile, you are told.</p>
+  <h2>Plans and Favourites</h2>
+  <p>A plan is a list you fill by hand, with issues from any project and either tracker. Favourites is the one that is always there, filled with a star. An issue in it can have a note and a day to remind you.</p>
+  <h2>What you need</h2>
+  <p>For GitHub, the <a href="https://cli.github.com/" rel="noopener">GitHub CLI</a>, signed in. For Jira, Jira Cloud and an API token, kept in the system's keychain. Jira Server and Data Center are not supported.</p>
+</Feature>

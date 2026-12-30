@@ -11,6 +11,7 @@
  *                          answer engines lift from most readily.
  */
 import { SITE } from './site'
+import { FEATURES } from './features'
 import releases from './releases.json'
 
 /* The newest stable release, for `softwareVersion` and `dateModified`. Answer
@@ -40,7 +41,7 @@ export const softwareApplication = {
      the collision is semantic and not merely a similar spelling. This property
      exists for exactly this case. */
   disambiguatingDescription:
-    'cowork-deck is an independent, MIT-licensed desktop application that runs the Claude Code CLI in many parallel sessions. It is not Claude Cowork, it is not a product of Anthropic, and it is not affiliated with Anthropic.',
+    'cowork-deck is an independent, MIT-licensed desktop application that runs Claude Code and Codex agents from one conversation. It is not Claude Cowork, not a product of Anthropic or OpenAI, and not affiliated with either.',
   /* Identifiers that already resolve to this project. For a name with no
      established prior, anchoring to stable URLs is the only thing that makes
      the string resolvable at all. */
@@ -50,8 +51,8 @@ export const softwareApplication = {
     SITE.releases,
   ],
   applicationCategory: 'DeveloperApplication',
-  applicationSubCategory: 'Parallel session manager for AI coding agents',
-  operatingSystem: 'macOS, Linux, Windows (from source)',
+  applicationSubCategory: 'Orchestrator for AI coding agents',
+  operatingSystem: 'macOS, Linux',
   description: SITE.description,
   url: SITE.url,
   downloadUrl: SITE.releases,
@@ -69,23 +70,9 @@ export const softwareApplication = {
   },
   author: person,
   maintainer: person,
-  screenshot: [
-    `${SITE.url}/img/deck.webp`,
-    `${SITE.url}/img/zoom.webp`,
-    `${SITE.url}/img/board.webp`,
-  ],
-  featureList: [
-    'Many Claude Code sessions as tiles in one window',
-    'Live session state from Claude Code hooks',
-    'A separate GitHub account per workspace',
-    'A board reading markdown cards or GitHub issues',
-    'Pull requests with checks and diffs',
-    'Saved prompts as scenarios, with schedules',
-    'A run journal of every session',
-    'Settings that sync to your own private repository',
-    'Project memory: local semantic search over what earlier sessions decided, readable by agents over MCP',
-  ],
-  softwareRequirements: 'Claude Code, and the GitHub CLI for GitHub features',
+  screenshot: ['session', 'overview', 'work'].map((n) => `${SITE.url}/img/${n}-light.webp`),
+  featureList: FEATURES.map((f) => `${f.title}: ${f.summary}`),
+  softwareRequirements: 'Claude Code or Codex, git, and the GitHub CLI for GitHub features',
   programmingLanguage: ['Rust', 'TypeScript'],
 }
 

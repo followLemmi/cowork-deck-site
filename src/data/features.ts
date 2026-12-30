@@ -1,163 +1,139 @@
-/* The feature set, in one list.
+/* The features, in one list: the front page, the index, each feature's page and
+ * llms.txt read from here, so nothing is described two ways.
  *
- * The landing grid, the /features/ index and each feature page's own head read
- * from here, so a feature cannot be described one way on the front page and
- * another way in the search result that leads to it.
- *
- * `query` is the phrase the page is written to answer. It is not a keyword to
- * sprinkle — it is a check: if the page does not actually answer that
- * question in its first screen, the page is wrong, not the keyword. */
+ * `query` is the question the page answers. If its first screen does not answer it,
+ * the page is wrong, not the question. */
 
 export type FeatureMeta = {
   slug: string
-  /* Card title on the grid. */
   title: string
-  /* The page's <h1>. Longer and more literal than the card title, and it is
-     the sentence the page is really about — the trailing clause is usually the
-     differentiator, so it does not get trimmed for anyone's convenience. */
-  pageTitle: string
-  /* The <title>, when `pageTitle` plus the product name would run past the
-     ~60 characters a search result shows. A heading and a search result have
-     different jobs: the heading can afford the clause that explains, the
-     result cannot, and truncating the heading to fit the result loses exactly
-     the words worth ranking for. Omit it and `pageTitle` is used. */
-  titleTag?: string
-  /* <meta name="description">, under 155 characters. */
+  /* The page's <h1>. */
+  heading: string
+  /* The <title>. With " — cowork-deck" it must stay within 60 characters. */
+  titleTag: string
+  /* Under 155 characters, and unlike any other page's. */
   description: string
-  /* One sentence on the grid card. */
   summary: string
   query: string
-  /* Absent on a feature that has no screenshot yet. */
-  image?: string
-  /* Intrinsic size, so the browser reserves the right box before the image
-     arrives. One screenshot is a different shape from the others; a shared
-     constant here would be a layout shift on that one page. */
-  width?: number
-  height?: number
-  imageAlt?: string
-  og?: string
-  /* The release this feature arrives in, on a feature described here before it
-     is in a published build. The grid cards, the feature page's own eyebrow and
-     the llms.txt listing all read this one field and mark themselves, so
-     shipping the feature is a one-line change. Prose that has to be edited by
-     hand — the FAQ's limitations answer — is not covered by it, and the release
-     gate in scripts/check-seo.mjs is what stops that prose shipping early. */
-  arrivingIn?: string
+  /* The name of a shot in public/img, of which there is a light and a dark one. */
+  shot?: string
+  alt?: string
+  /* A shot of the phone, which is tall. */
+  phone?: boolean
 }
 
 export const FEATURES: FeatureMeta[] = [
   {
     slug: 'multiple-claude-code-sessions',
-    title: 'Many sessions, one window',
-    pageTitle: 'Run multiple Claude Code sessions at once',
+    title: 'Agents in parallel',
+    heading: 'Run many Claude Code and Codex agents from one conversation',
+    titleTag: 'Run multiple Claude Code agents in parallel',
     description:
-      'Every Claude Code session is a tile with a real terminal in it, and a coloured rail that says whether it is working, waiting on you, or broken.',
-    summary:
-      'A dozen agents running at once, and one glance that says which of them needs you.',
-    query: 'how to run multiple Claude Code sessions at the same time',
-    image: '/img/zoom.webp',
-    width: 1600,
-    height: 857,
-    imageAlt:
-      'One terminal zoomed to fill the window, the other sessions reduced to a filmstrip of cards below it, each card carrying its name, state, branch and token count.',
-    og: '/og/sessions.png',
+      'Write what you want done, several things at once if you like. One agent splits it and hands it out; each part gets its own git worktree, branch and pull request.',
+    summary: 'You talk to one agent. It splits the work and gives each part to an agent with its own worktree and branch.',
+    query: 'How do I run several Claude Code agents at once?',
+    shot: 'session',
+    alt: 'A session in cowork-deck: several things asked for in one message and how they were split. Beside it two questions, and the agents as connected blocks.',
   },
   {
-    slug: 'github-account-per-workspace',
-    title: 'A GitHub account per project',
-    pageTitle: 'Two GitHub accounts at the same time, one per workspace',
-    titleTag: 'Two GitHub accounts on one machine',
+    slug: 'questions-that-do-not-stop-work',
+    title: 'Questions that stop nothing',
+    heading: 'Agents that ask you, and keep working meanwhile',
+    titleTag: 'Coding agents that ask without stopping',
     description:
-      'Bind each workspace to a gh account. Sessions in two projects push, open pull requests and sign commits as two different people — with no account switching.',
-    summary:
-      'Work and personal, side by side, without `gh auth switch` and without either one leaking into the other.',
-    query: 'use two GitHub accounts at the same time on one machine',
-    image: '/img/workspace-window.webp',
-    width: 1600,
-    height: 1000,
-    imageAlt:
-      'A workspace pulled out into a window of its own: one workspace, its sessions, its board and its pull requests, and no rail at all.',
-    og: '/og/workspaces.png',
+      'Every question of every agent is in one list, with what it chose for now. You agree or correct it. Money, deletion, releases and messages always wait for you.',
+    summary: 'Everything your agents ask is one list. Each question says what was chosen for now, and work goes on.',
+    query: 'How do I stop babysitting coding agents?',
+    shot: 'overview',
+    alt: 'The Overview page of cowork-deck: two questions with what was chosen meanwhile, and sessions that wait for the person.',
   },
   {
-    slug: 'task-board',
-    title: 'A board that starts sessions',
-    pageTitle: 'A task board for Claude Code — markdown cards or GitHub issues',
-    titleTag: 'A task board for Claude Code sessions',
+    slug: 'claude-code-from-your-phone',
+    title: 'Your phone',
+    heading: 'Follow and answer your coding agents from your phone',
+    titleTag: 'Use Claude Code from your phone',
     description:
-      'Every workspace gets a board, from markdown files in your repository or from the repository’s own GitHub issues. Press play on a card and it becomes a session.',
-    summary:
-      'Cards in your repo, or the repository’s issues. Either way, ▶ turns one into a running session.',
-    query: 'task board for AI coding agents that launches the agent',
-    image: '/img/board.webp',
-    width: 1600,
-    height: 857,
-    imageAlt:
-      'The board: configured columns of cards, each card carrying its kind and the arrows that move it, one card in the working step marked as having a session running on it.',
-    og: '/og/board.png',
+      'Point your phone at a code and it shows the same sessions as your computer. Answer questions, accept work, start more. End-to-end encrypted, no app to install.',
+    summary: 'The same sessions on your phone. It is told when an agent asks, and you answer from wherever you are.',
+    query: 'Can I control Claude Code from my phone?',
+    shot: 'phone',
+    alt: 'cowork-deck on a phone: finished work with pictures of before and after, and buttons to accept it or have it fixed.',
+    phone: true,
   },
   {
-    slug: 'github-issues-and-pull-requests',
-    title: 'Issues and pull requests',
-    pageTitle: 'GitHub issues and pull requests, without leaving the deck',
-    titleTag: 'Review GitHub pull requests without a browser',
+    slug: 'jira-and-github-issues',
+    title: 'Jira and GitHub',
+    heading: 'Hand a Jira or GitHub issue to a coding agent',
+    titleTag: 'Give Jira and GitHub issues to Claude Code',
     description:
-      'Read a repository’s issues as documents, open one as a session on its own branch, and review pull requests with their checks and their diff in the same window.',
-    summary:
-      'Issues open as documents. Pull requests carry their checks, their verdict and their diff.',
-    query: 'review GitHub pull requests from a desktop app with AI sessions',
-    image: '/img/pull-requests.webp',
-    width: 1600,
-    height: 857,
-    imageAlt:
-      'A pull request’s diff open in the workspace panel: two sticky line-number columns, plus and minus markers, added and removed bands.',
-    og: '/og/pull-requests.png',
-  },
-  {
-    slug: 'scenarios-and-schedules',
-    title: 'Saved prompts, on a schedule',
-    pageTitle: 'Scheduled Claude Code runs on your own machine',
-    description:
-      'Save a prompt as a scenario, give it a schedule, and it fires unattended into a fresh session — through your own Claude Code, with no cloud agent to pay for.',
-    summary:
-      'A prompt under a name, launched in one press — or hourly, daily, weekly, unattended.',
-    query: 'schedule Claude Code to run automatically',
-    image: '/img/deck.webp',
-    width: 1600,
-    height: 857,
-    imageAlt:
-      'Five Claude Code sessions as tiles in one window — one working, one waiting for a decision, one finished, one stopped on an error, one idle.',
-    og: '/og/default.png',
-  },
-  {
-    slug: 'settings-sync',
-    title: 'The same setup everywhere',
-    pageTitle: 'Sync your setup between machines through your own private repo',
-    titleTag: 'Sync your settings between machines',
-    description:
-      'Workspaces, bindings, scenarios and the run journal live in a private GitHub repository that is yours. No account, no cloud, no telemetry.',
-    summary:
-      'Your workspaces and scenarios follow you to the next machine, through a repository nobody else owns.',
-    query: 'sync developer tool settings between machines without a cloud account',
-    image: '/img/issues.webp',
-    width: 1600,
-    height: 857,
-    imageAlt:
-      'The board reading a repository’s GitHub issues, filtered by state and label, each row deep enough to show an excerpt of the body.',
-    og: '/og/issues.png',
+      'Jira Cloud and GitHub issues on one page, as a list or a board. Pick one or several, give them to a session, and read and merge the pull request in the same window.',
+    summary: 'Your issues as a list or a board. Give one, or several, to a session, and merge what comes back.',
+    query: 'How do I give a Jira issue to Claude Code?',
+    shot: 'work',
+    alt: 'The Work page of cowork-deck on a Jira project: filters, issues with type, state and assignee, and an epic with its parts.',
   },
   {
     slug: 'project-memory',
-    title: 'Memory that fills itself',
-    pageTitle: 'Project memory: semantic search over what earlier sessions did',
-    titleTag: 'Project memory for Claude Code',
+    title: 'Memory',
+    heading: 'Coding agents that remember what earlier ones decided',
+    titleTag: 'Long-term memory for Claude Code',
     description:
-      'Semantic search over what earlier Claude Code sessions did and decided. The corpus fills itself, the model runs locally, and agents read it over MCP.',
-    summary:
-      'A session writes its own summary when it closes, so the corpus grows without anyone keeping notes.',
-    query: 'how to give Claude Code memory of previous sessions',
+      'What a task did and decided is kept as Markdown on your disk, and every later agent searches it before it begins. Nothing is indexed in a cloud.',
+    summary: 'What was done and why is kept as Markdown on your disk, and each new agent looks there first.',
+    query: 'How do I give Claude Code memory between sessions?',
+    shot: 'memory',
+    alt: 'The Memory page of cowork-deck: notes grouped by project, with a search field and lessons that hold for every project.',
+  },
+  {
+    slug: 'several-computers',
+    title: 'Other computers',
+    heading: 'Work on your other machines without opening a port',
+    titleTag: 'Coding agents on a remote machine',
+    description:
+      'Pair a desktop, a laptop or a server once, by code or over SSH. Agents run where the project is, and one window shows them all. Optional end-to-end encrypted sync.',
+    summary: 'Pair a machine once and work on it from here. Sync projects, memory and conversations if you want to.',
+    query: 'How do I run coding agents on a remote server?',
+    shot: 'machines',
+    alt: 'The Machines page of cowork-deck: a build server this computer reaches, a laptop that reaches this one, and buttons to pair another machine or a phone.',
+  },
+  {
+    slug: 'scenarios-and-schedules',
+    title: 'Automations',
+    heading: 'Prompts that run every hour, day or week',
+    titleTag: 'Schedule Claude Code to run on its own',
+    description:
+      'Save a prompt you use again and again and run it with one press or on a schedule: last night’s build, dependencies, release notes. Each run is on the record.',
+    summary: 'Save a prompt and run it with one press, or every hour, day or week. Every run is on the record.',
+    query: 'Can I schedule Claude Code?',
+    shot: 'automations',
+    alt: 'The Automations page of cowork-deck: four saved prompts with their schedules, and a list of runs with what each one said.',
+  },
+  {
+    slug: 'github-account-per-workspace',
+    title: 'An account per project',
+    heading: 'Two GitHub accounts on one machine, with no switching',
+    titleTag: 'Two GitHub accounts on one machine',
+    description:
+      'Choose a GitHub account for each project. Its agents push, open pull requests and commit as that account, at the same time as others, without gh auth switch.',
+    summary: 'Agents push and open pull requests as the account of their project, whichever one gh uses elsewhere.',
+    query: 'How do I use two GitHub accounts at once?',
+    shot: 'project',
+    alt: 'The settings of a project in cowork-deck: its name, colour and GitHub account, then secrets and what is copied into each new worktree.',
+  },
+  {
+    slug: 'browser-for-coding-agents',
+    title: 'Browser',
+    heading: 'A real browser beside the agent',
+    titleTag: 'A browser for coding agents',
+    description:
+      'A real Chrome runs where the project is, so localhost is that machine’s. Point at part of a page to talk about it. An agent uses the browser only if you allow it.',
+    summary: 'A real Chrome where the project runs. Point at an element and say what is wrong with it.',
+    query: 'How does a coding agent check its work in a browser?',
   },
 ]
 
-export const featureBySlug = (slug: string) =>
-  FEATURES.find((f) => f.slug === slug)!
+export const featureBySlug = (slug: string) => {
+  const f = FEATURES.find((x) => x.slug === slug)
+  if (!f) throw new Error(`no such feature: ${slug}`)
+  return f
+}

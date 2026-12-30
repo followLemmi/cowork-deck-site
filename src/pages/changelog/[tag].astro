@@ -74,12 +74,11 @@ const mb = (bytes: number) => `${(bytes / 1024 / 1024).toFixed(1)} MB`
 
     <article>
       <div class="phead phead--crumbed">
-        <p class="eyebrow">
-          Release ·
-          <time datetime={release.publishedAt}>{fmt(release.publishedAt)}</time>
-          {release.prerelease && <> · pre-release</>}
-        </p>
         <h1 class="h1--page">cowork-deck {release.tag}</h1>
+        <p class="lede">
+          <time datetime={release.publishedAt}>{fmt(release.publishedAt)}</time>
+          {release.prerelease && <>, a pre-release</>}
+        </p>
       </div>
 
       <div class="prose md" set:html={body} />

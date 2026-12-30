@@ -13,8 +13,6 @@
   "dependencies": {
     "@astrojs/rss": "^4.0.12",
     "@astrojs/sitemap": "^3.5.1",
-    "@fontsource-variable/ibm-plex-sans": "^5.2.6",
-    "@fontsource-variable/space-grotesk": "^5.2.6",
     "astro": "^5.14.1"
   }
 }

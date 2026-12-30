@@ -1,0 +1,62 @@
+---
+import Guide from '../../layouts/Guide.astro'
+import { doc } from '../../data/site'
+---
+<Guide
+  slug="own-servers"
+  titleTag="Your own relay and sync server, free"
+  description="Set up a private relay and an encrypted sync server for cowork-deck on Cloudflare’s free plan: what each is for, the one command, and what the plan holds."
+  lede="On one computer cowork-deck needs no server. Your phone and your other computers work better with a relay of your own, and sync needs a server. Both are free."
+>
+  <h2>What each one is for</h2>
+  <div class="tblwrap">
+    <table>
+      <thead><tr><th scope="col"></th><th scope="col">What it does</th><th scope="col">Without your own</th></tr></thead>
+      <tbody>
+        <tr><td>A relay</td><td>Connects your phone, and two computers that cannot reach each other directly</td><td><a href="https://www.iroh.computer/docs/concepts/relay" rel="noopener">iroh's public relays</a>: free, slow under load, promised to nobody</td></tr>
+        <tr><td>A sync server</td><td>Keeps the same projects, memory and conversations on your computers, also while one is off</td><td>Nothing is synced</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>A release of cowork-deck leads to nobody's servers, and that is on purpose. The project has no accounts and no company to pay for them.</p>
+  <p>Neither server can read what goes through it: everything is encrypted on your devices. They do see which keys talk, when and how much.</p>
+
+  <h2>Set them up</h2>
+  <p>You need a <a href="https://dash.cloudflare.com/sign-up" rel="noopener">Cloudflare account</a>, where the free plan is enough, Node.js 22 and git.</p>
+  <div class="code"><pre><code>git clone https://github.com/followLemmi/cowork-deck.git
+cd cowork-deck
+npm run servers</code></pre></div>
+  <ol>
+    <li>Your browser opens once and asks to let Wrangler, Cloudflare's own tool, into your account.</li>
+    <li>If the account is new, you are asked for a name under <code>workers.dev</code>. Any will do.</li>
+    <li>At the end a line is printed that begins with <code>cowork-servers:</code>.</li>
+    <li>In cowork-deck, open <b>Settings</b>, find <b>Your own servers</b>, press <b>Add</b> and paste the line. Do so on each of your computers.</li>
+    <li>Pair your phone again on the <b>Machines</b> page. A phone remembers the relay it was paired through.</li>
+  </ol>
+  <div class="note"><p class="note__label">Keep the line like a password</p><p>It does not open your data, but whoever has it can use up your servers.</p></div>
+  <p>On a machine with no window:</p>
+  <div class="code"><pre><code>cowork-deckd servers set      # paste the line, then Enter
+systemctl --user restart cowork-deckd</code></pre></div>
+
+  <h2>Turn on sync</h2>
+  <ol>
+    <li>In <b>Settings</b>, open <b>Sync</b> and turn it on. Put the recovery key it shows in a password manager.</li>
+    <li>Choose the projects to share. Until you do, nothing leaves the computer.</li>
+    <li>Press <b>Add a computer</b>, and type the code it shows on the other one.</li>
+  </ol>
+
+  <h2>With friends</h2>
+  <p>Send a friend the line and they add it in the same way. You then share one free allowance and not your data: each person's projects are locked with their own keys.</p>
+
+  <h2>What the free plan holds</h2>
+  <p>Cloudflare gives an account 100,000 requests a day, for both servers together. A computer that syncs all day makes about 1,440 of them, so sync alone has room for some 30 computers that are always on. When the day is used up, both stop until midnight UTC and then go on. Nothing is lost and nothing is billed.</p>
+
+  <h2>Later</h2>
+  <ul>
+    <li><b>Update them:</b> <code>git pull</code>, then <code>npm run servers</code> again. It prints the same line.</li>
+    <li><b>Change the tokens:</b> delete <code>relay/.token</code> and <code>cloud/.token</code>, run it again, and paste the new line everywhere.</li>
+    <li><b>Stop using them:</b> Settings, Your own servers, <b>Stop using them</b>. If sync is on, turn it off first.</li>
+    <li><b>Remove them:</b> <code>npx wrangler delete</code> in <code>relay/</code> and in <code>cloud/</code>. The second deletes what was synced from the server. What is on your computers stays.</li>
+  </ul>
+  <p class="fine">This guide is kept <a href={doc('docs/own-servers.md')} rel="noopener">in the repository</a> as well, next to the servers' source.</p>
+</Guide>

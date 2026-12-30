@@ -1,8 +1,6 @@
 ---
-/* The footer. Three columns that become two on a tablet and one-plus-two on a
-   phone, where the link rows also grow to a 44px touch target — a 34px row is
-   fine under a cursor and a coin-flip under a thumb. */
-import { SITE } from '../data/site'
+/* The footer: three lists of links, two on a phone, where each row is tall enough for a thumb. */
+import { GUIDES, SITE } from '../data/site'
 import releases from '../data/releases.json'
 const year = new Date().getFullYear()
 
@@ -27,7 +25,7 @@ const shipped = latest
       <div class="ftr__about">
         <p class="ftr__brand">cowork-deck</p>
         <p class="ftr__note">
-          {SITE.tagline}. Free and open source under the {SITE.license} licence.
+          {SITE.oneLiner}
         </p>
       </div>
 
@@ -41,19 +39,26 @@ const shipped = latest
         </ul>
       </nav>
 
+      <nav aria-label="Guides">
+        <h2>Guides</h2>
+        <ul>
+          {GUIDES.map((g) => <li><a href={`/guides/${g.slug}/`}>{g.title}</a></li>)}
+        </ul>
+      </nav>
+
       <nav aria-label="Project">
         <h2>Project</h2>
         <ul>
           <li><a href={SITE.repo} rel="noopener">Source on GitHub</a></li>
           <li><a href={SITE.issues} rel="noopener">Issues and roadmap</a></li>
-          <li><a href="/design/">The True Ink design system</a></li>
+          <li><a href={`${SITE.repo}/blob/main/SECURITY.md`} rel="noopener">Security</a></li>
           <li><a href="/rss.xml">Release feed (RSS)</a></li>
         </ul>
       </nav>
     </div>
 
     <div class="ftr__legal">
-      <p>© {year} {SITE.author.name}. Not affiliated with Anthropic. Visits are counted without cookies.</p>
+      <p>© {year} {SITE.author.name}. Not affiliated with Anthropic or OpenAI. Visits are counted without cookies.</p>
       {
         latest && (
           <p class="ftr__version">

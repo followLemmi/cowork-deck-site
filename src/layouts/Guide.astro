@@ -1,0 +1,53 @@
+---
+/* A guide: something to follow or decide by, useful with or without the app. */
+import Base from './Base.astro'
+import Copy from '../components/Copy.astro'
+import { GUIDES } from '../data/site'
+import { breadcrumbs, faqPage, techArticle } from '../data/schema'
+
+interface Props { slug: string; titleTag: string; description: string; lede: string; faq?: { q: string; a: string }[] }
+const { slug, titleTag, description, lede, faq } = Astro.props
+const g = GUIDES.find((x) => x.slug === slug)!
+const path = `/guides/${slug}/`
+---
+<Base
+  title={titleTag}
+  description={description}
+  image={`/og/${slug}.png`}
+  imageAlt={g.title}
+  schema={[
+    techArticle({ headline: g.title, description, path, image: `/og/${slug}.png` }),
+    ...(faq ? [faqPage(faq)] : []),
+    breadcrumbs([{ name: 'cowork-deck', path: '/' }, { name: 'Guides', path: '/guides/' }, { name: g.title, path }]),
+  ]}
+>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/">cowork-deck</a></li>
+        <li><a href="/guides/">Guides</a></li>
+        <li aria-current="page">{g.title}</li>
+      </ol>
+    </nav>
+    <article>
+      <div class="phead phead--crumbed">
+        <h1 class="h1--page">{g.title}</h1>
+        <p class="lede">{lede}</p>
+      </div>
+      <div class="prose">
+        <slot />
+        {faq && <h2>Questions</h2>}
+        {faq?.map((f) => <div class="qa"><h3>{f.q}</h3><p>{f.a}</p></div>)}
+      </div>
+    </article>
+    <aside class="more">
+      <h2>Other guides</h2>
+      <div class="flist">
+        {GUIDES.filter((x) => x.slug !== slug).map((x) => (
+          <a class="fitem" href={`/guides/${x.slug}/`}><h3>{x.title}</h3><p>{x.summary}</p></a>
+        ))}
+      </div>
+    </aside>
+  </div>
+  <Copy />
+</Base>

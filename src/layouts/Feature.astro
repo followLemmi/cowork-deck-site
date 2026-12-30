@@ -5,25 +5,27 @@
  * body are one page as far as a search engine is concerned. */
 import Base from './Base.astro'
 import { featureBySlug, FEATURES } from '../data/features'
+import Shot from '../components/Shot.astro'
 import { breadcrumbs, techArticle } from '../data/schema'
 
 interface Props { slug: string }
 const { slug } = Astro.props
 const f = featureBySlug(slug)
-const others = FEATURES.filter((x) => x.slug !== slug).slice(0, 3)
+const others = [1, 2, 3].map((n) => FEATURES[(FEATURES.indexOf(f) + n) % FEATURES.length])
+const og = `/og/${f.slug}.png`
 ---
 
 <Base
-  title={f.titleTag ?? f.pageTitle}
+  title={f.titleTag}
   description={f.description}
-  image={f.og}
-  imageAlt={f.imageAlt}
+  image={og}
+  imageAlt={f.alt}
   schema={[
     techArticle({
-      headline: f.pageTitle,
+      headline: f.heading,
       description: f.description,
       path: `/features/${f.slug}/`,
-      image: f.og,
+      image: og,
     }),
     breadcrumbs([
       { name: 'cowork-deck', path: '/' },
@@ -43,26 +45,17 @@ const others = FEATURES.filter((x) => x.slug !== slug).slice(0, 3)
 
     <article>
       <div class="phead phead--crumbed">
-        {f.arrivingIn && <p class="eyebrow eyebrow--soon">Arriving in {f.arrivingIn}</p>}
-        <h1 class="h1--page">{f.pageTitle}</h1>
+        <h1 class="h1--page">{f.heading}</h1>
         <p class="lede">{f.summary}</p>
       </div>
 
-      {
-        /* A feature written before its release has no screenshot, and an
-           invented one would be worse than none. */
-        f.image && (
-          <figure class="shot bleed" style="margin-top: 0">
-            <img
-              src={f.image}
-              alt={f.imageAlt}
-              width={f.width}
-              height={f.height}
-              fetchpriority="high"
-            />
-          </figure>
-        )
-      }
+      {f.shot && !f.phone && <Shot name={f.shot} alt={f.alt!} first />}
+      {f.phone && (
+        <div class="phones">
+          <Shot name="phone" alt={f.alt!} first />
+          <Shot name="phone-session" alt="A session on a phone: the conversation, and below it how many questions there are and how many agents work." />
+        </div>
+      )}
 
       <div class="prose" style="margin-top: clamp(2.5rem, 5vw, 3.5rem)">
         <slot />
@@ -73,11 +66,8 @@ const others = FEATURES.filter((x) => x.slug !== slug).slice(0, 3)
         <div class="flist">
           {others.map((o) => (
             <a class="fitem" href={`/features/${o.slug}/`}>
-              <div>
-                <h3>{o.title}</h3>
-                <p>{o.summary}</p>
-              </div>
-              <span class="fitem__go">Read →</span>
+              <h3>{o.title}</h3>
+              <p>{o.summary}</p>
             </a>
           ))}
         </div>

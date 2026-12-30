@@ -9,7 +9,7 @@ const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(
 
 <Base
   title="Frequently asked questions"
-  description="Cost, requirements, platforms, privacy and how cowork-deck compares to tmux, terminal tabs and Claude Code's own subagents — answered in one page."
+  description="What cowork-deck costs and needs, how its agents ask, what leaves your computer, whether you need a server, and how it compares to tmux and other tools."
   schema={[
     faqPage(FAQ.map(({ q, a }) => ({ q, a }))),
     breadcrumbs([
@@ -20,18 +20,9 @@ const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(
 >
   <div class="wrap">
     <div class="phead">
-      <p class="eyebrow">FAQ</p>
-      <h1 class="h1--page">Frequently asked questions</h1>
-      <p class="lede">
-        Everything asked often enough to be worth writing down. If the answer you
-        need is not here,
-        <a href={SITE.issues} rel="noopener">an issue</a> is the right place to
-        ask.
-      </p>
+      <h1 class="h1--page">Questions people ask</h1>
+      <p class="lede">If yours is not here, <a href={SITE.issues} rel="noopener">ask it in an issue</a>.</p>
     </div>
-
-    {/* A row of chips on the canvas rather than a boxed table of contents: an
-        island here would be a raised surface competing with nothing. */}
     <nav aria-label="On this page">
       <ul class="toc">
         {FAQ_GROUPS.map((g) => <li><a href={`#${slug(g)}`}>{g}</a></li>)}
@@ -52,15 +43,8 @@ const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(
       </section>
     ))}
 
-    <div class="more">
-      <h2>Still reading</h2>
-      <p class="lede" style="margin-bottom: 0">
-        Nothing above needs an account, a key or a card.
-      </p>
-      <div class="cta-row">
-        <a class="btn btn--primary" href="/install/">Download cowork-deck</a>
-        <a class="btn btn--ghost" href={SITE.repo} rel="noopener">Read the source</a>
-      </div>
+    <div class="out">
+      <a class="btn btn--primary" href="/install/">Download cowork-deck</a>
     </div>
   </div>
 </Base>

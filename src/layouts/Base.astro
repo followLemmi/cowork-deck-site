@@ -33,7 +33,7 @@ const {
   title,
   description,
   image = '/og/default.png',
-  imageAlt = 'The cowork-deck window: five Claude Code sessions as tiles, each with a coloured state rail.',
+  imageAlt = 'cowork-deck: one conversation, the questions its agents have, and the agents as connected blocks.',
   schema,
   noindex = false,
   publishedTime,
@@ -95,8 +95,10 @@ const schemaNodes = schema ? (Array.isArray(schema) ? schema : [schema]) : []
     <meta name="twitter:image" content={ogImage} />
     <meta name="twitter:image:alt" content={imageAlt} />
 
-    <meta name="theme-color" content="#040405" />
-    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#e9ebef" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#131416" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="preload" href="/fonts/Geist.woff2" as="font" type="font/woff2" crossorigin />
 
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />

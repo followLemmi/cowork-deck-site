@@ -1,287 +1,156 @@
 ---
 import Base from '../layouts/Base.astro'
-import StateTiles from '../components/StateTiles.astro'
+import Shot from '../components/Shot.astro'
+import Split from '../components/Split.astro'
 import { SITE } from '../data/site'
-import { FEATURES } from '../data/features'
-import { softwareApplication, website, faqPage } from '../data/schema'
+import { FEATURES, featureBySlug } from '../data/features'
+import { softwareApplication, website } from '../data/schema'
 
-/* Three questions, answered here as well as on /faq/. They are on the front
-   page because they are the three a person asks before downloading, and in the
-   FAQPage node because they are also what someone types into a search box. */
-const frontFaq = [
-  {
-    q: 'Do I need an API key or a subscription to use cowork-deck?',
-    a: 'No. cowork-deck runs the Claude Code you already have installed, on your own machine, under your own plan. It adds no account, no server and no cost of its own.',
-  },
-  {
-    q: 'How many Claude Code sessions can run at the same time?',
-    a: 'As many as your machine and your plan allow. The app itself uses around 100 MB of memory; each session is an ordinary claude process in a PTY, costing what it would cost in a terminal.',
-  },
-  {
-    q: 'Is cowork-deck free and open source?',
-    a: 'Yes. It is MIT-licensed and the whole application is in a public GitHub repository, including the screenshot harness the images on this site were shot with.',
-  },
-]
-
-/* The lead feature carries a screenshot; the other five are rows. Which one
-   leads is a decision about the page, not about the feature — the account
-   binding is the one nothing else on the market does. */
-const LEAD = 'github-account-per-workspace'
-const lead = FEATURES.find((f) => f.slug === LEAD)!
-const rest = FEATURES.filter((f) => f.slug !== LEAD)
+const SHOWN = ['multiple-claude-code-sessions', 'questions-that-do-not-stop-work', 'claude-code-from-your-phone', 'jira-and-github-issues']
+const rest = FEATURES.filter((f) => !SHOWN.includes(f.slug))
 ---
 
 <Base
-  title="Run many Claude Code sessions at once"
+  title="Run Claude Code and Codex agents in parallel"
   description={SITE.description}
-  image="/og/default.png"
-  schema={[softwareApplication, website, faqPage(frontFaq)]}
+  schema={[softwareApplication, website]}
 >
   <section class="hero">
     <div class="wrap">
-      <p class="eyebrow">Free · Open source · macOS and Linux</p>
-      <h1>Run many Claude&nbsp;Code sessions at once.</h1>
-      <p class="lede">
-        cowork-deck is a desktop app for running Claude&nbsp;Code sessions in
-        parallel. Every session gets a tile with a real terminal in it, and the
-        window answers one question at a glance:
-        <em>which of these needs me?</em>
-      </p>
-
-      <div class="cta-row">
-        <a class="btn btn--primary" href="/install/">Download for macOS or Linux</a>
-        <a class="btn btn--ghost" href={SITE.repo} rel="noopener">Read the source</a>
-      </div>
-
-      <p class="facts">
-        <span><b>MIT</b> licensed</span>
-        <span><b>No</b> account, key or subscription</span>
-        <span><b class="num">~100 MB</b> resident</span>
-        <span><b>Runs</b> your own <code>claude</code></span>
-      </p>
-
-      <figure class="shot bleed">
-        <img
-          src="/img/deck.webp"
-          width="1600"
-          height="857"
-          alt="Five Claude Code sessions as tiles in one cowork-deck window — one working, one waiting for a decision, one finished, one stopped on an error, one idle — beside a panel holding workspaces and their sessions as one tree."
-          fetchpriority="high"
-        />
-        <figcaption>
-          Five sessions, five states, one glance. The two readings in the top bar
-          count the only two things that want a person. Every account, repository
-          and path on screen is invented fixture data, shot with the project's
-          own screenshot harness.
-        </figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section class="section" id="states">
-    <div class="wrap">
-      <div class="section__head">
-        <p class="eyebrow">How to read a deck</p>
-        <h2>Hue belongs to state, and to nothing else.</h2>
-      </div>
-      <p class="lede">
-        Green, amber and red mean working, waiting and broken. They are never
-        spent on decoration — which is why there is not one coloured button on
-        this page. A dozen sessions read in one sweep of the left edge.
-      </p>
-
-      <StateTiles />
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap">
-      <div class="section__head">
-        <p class="eyebrow">The problem</p>
-        <h2>A window full of terminals does not tell you which one is stuck.</h2>
-      </div>
-
-      <div class="rows">
-        <div class="row">
-          <p class="row__idx num">01</p>
-          <div>
-            <h3>Tabs hide state</h3>
-            <p>
-              A tab strip shows names, not states. The session that has been
-              parked on a permission prompt for eleven minutes looks exactly like
-              the one that is working.
-            </p>
-          </div>
-        </div>
-
-        <div class="row">
-          <p class="row__idx num">02</p>
-          <div>
-            <h3>tmux does not know what an agent is</h3>
-            <p>
-              A multiplexer splits panes. It has no idea that one of them
-              finished a turn, that another is blocked on a decision, or what any
-              of them has cost so far.
-            </p>
-          </div>
-        </div>
-
-        <div class="row">
-          <p class="row__idx num">03</p>
-          <div>
-            <h3>One account at a time</h3>
-            <p>
-              <code>gh auth switch</code> is global. Two projects on two GitHub
-              accounts means switching, remembering to switch back, and
-              eventually pushing as the wrong person.
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap">
-      <div class="section__head">
-        <p class="eyebrow">Half a minute of the real thing</p>
-        <h2>The deck never leaves the window.</h2>
-      </div>
-      <p class="lede">
-        A session finishes its turn and its rail changes live. One tile zooms
-        near-full while the rest fall into a filmstrip. A workspace's board lists
-        its repository's issues; a pull request unfolds into its diff.
-      </p>
-
-      <figure class="shot bleed">
-        <video
-          controls
-          muted
-          loop
-          playsinline
-          preload="none"
-          poster="/img/demo-poster.webp"
-          width="880"
-          height="494"
-          aria-label="Screen recording of cowork-deck: a working session finishes its turn and its rail changes live, one tile zooms near-full while the rest become a filmstrip, a workspace's board lists its repository's issues, and a pull request unfolds into its diff."
-        >
-          <source src="/img/demo.webm" type="video/webm" />
-          <source src="/img/demo.mp4" type="video/mp4" />
-        </video>
-      </figure>
-    </div>
-  </section>
-
-  <section class="section" id="features">
-    <div class="wrap">
-      <div class="section__head">
-        <p class="eyebrow">What it does</p>
-        <h2>{FEATURES.length} things a terminal cannot do for you.</h2>
-      </div>
-
-      <div class="lead-feature">
+      <div class="hero__top">
+        <h1>One conversation runs all your coding agents</h1>
         <div>
-          <h3>{lead.title}</h3>
-          <p>
-            Bind each workspace to a <code>gh</code> account. Sessions in two
-            projects push, open pull requests and sign commits as two different
-            people — with no account switching, and with neither one leaking into
-            the other.
+          <p class="lede">
+            Tell one agent everything you want done. It splits the work between Claude&nbsp;Code
+            and Codex agents that run in parallel, and brings you their questions and their pull
+            requests.
           </p>
-          <a class="link-arrow" href={`/features/${lead.slug}/`}>
-            How the binding works
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a>
+          <div class="cta-row">
+            <a class="btn btn--primary" href="/install/">Download</a>
+            <a class="btn" href={SITE.repo} rel="noopener">Source on GitHub</a>
+          </div>
+          <p class="fine">For macOS and Linux. Free and open source, on the Claude or OpenAI plan you already have.</p>
         </div>
-        <img
-          src={lead.image}
-          width={lead.width}
-          height={lead.height}
-          alt={lead.imageAlt}
-          loading="lazy"
-        />
       </div>
+      <Split />
+      <Shot
+        name="session"
+        first
+        alt={featureBySlug('multiple-claude-code-sessions').alt!}
+        caption="A session. On the left the conversation, on the right what it has to ask and who does what. The shop and everything in it are invented."
+      />
+    </div>
+  </section>
 
+  <section class="part">
+    <div class="wrap part__grid">
+      <div class="part__text">
+        <h2>They ask, and keep working</h2>
+        <p>
+          An agent that stops at every question is one you have to watch. Here it chooses an answer
+          for now, says why, and goes on. You agree or correct it when you have a minute.
+        </p>
+        <p>
+          <b>Four things always wait for you:</b> spending money, deleting for good, releasing to
+          real users, and writing to other people.
+        </p>
+        <p><a href="/features/questions-that-do-not-stop-work/">How questions work</a></p>
+      </div>
+      <Shot name="questions" alt="Two questions: whether a receipt may go to another address, which is not merged before an answer, and how long an address is remembered, where work goes on with 30 days." />
+    </div>
+  </section>
+
+  <section class="part">
+    <div class="wrap part__grid part__grid--even">
+      <Shot name="done" alt="A finished task: prices with a comma, what changed, that 214 tests pass, pictures of before and after, and buttons to accept it or have it fixed." />
+      <div class="part__text">
+        <h2>Finished work you can judge in ten seconds</h2>
+        <p>
+          A finished task is a card: what changed, what was checked, pictures of before and after,
+          and the pull request. Accept it, or say what to fix and the same agent goes on.
+        </p>
+        <p>
+          Each task had a git worktree and a branch of its own, so nothing it did is in the way of
+          the others, or of you.
+        </p>
+        <p><a href="/features/multiple-claude-code-sessions/">How the work is split</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="part">
+    <div class="wrap part__grid part__grid--even">
+      <div class="part__text">
+        <h2>Leave the desk, not the work</h2>
+        <p>
+          Point your phone at a code and it shows the same sessions. It tells you when an agent
+          asks, and you answer, accept or start something new from wherever you are.
+        </p>
+        <p>
+          The agents stay on your computer. What passes between it and your phone is encrypted end
+          to end, with no account and no server of ours in between.
+        </p>
+        <p><a href="/features/claude-code-from-your-phone/">What the phone can do</a></p>
+      </div>
+      <div class="phones">
+        <Shot name="phone" alt={featureBySlug('claude-code-from-your-phone').alt!} />
+        <Shot name="phone-session" alt="A session on a phone: the conversation, and below it how many questions there are and how many agents work." />
+      </div>
+    </div>
+  </section>
+
+  <section class="part">
+    <div class="wrap">
+      <div class="part__head">
+        <h2>From a Jira or GitHub issue to a merged pull request</h2>
+        <p class="lede">
+          Your issues as a list or a board, with your tracker's own fields. Give one or several to a
+          session, then read the diff and merge it in the same window.
+          <a href="/features/jira-and-github-issues/">More about issues</a>
+        </p>
+      </div>
+      <Shot name="work" alt={featureBySlug('jira-and-github-issues').alt!} />
+    </div>
+  </section>
+
+  <section class="part">
+    <div class="wrap">
+      <div class="part__head"><h2>Also in the app</h2></div>
       <div class="flist">
         {rest.map((f) => (
-          <a class="fitem" href={`/features/${f.slug}/`}>
-            <div>
-              <h3>
-                {f.title}
-                {f.arrivingIn && <span class="tag">{f.arrivingIn}</span>}
-              </h3>
-              <p>{f.summary}</p>
-            </div>
-            <span class="fitem__go">Read →</span>
-          </a>
+          <a class="fitem" href={`/features/${f.slug}/`}><h3>{f.title}</h3><p>{f.summary}</p></a>
         ))}
       </div>
     </div>
   </section>
 
-  <section class="section">
-    <div class="wrap">
-      <div class="section__head">
-        <p class="eyebrow">Getting started</p>
-        <h2>Three steps, and none of them is an account.</h2>
+  <section class="part">
+    <div class="wrap part__grid part__grid--even" style="align-items: start">
+      <h2 style="max-width: 14ch">Nobody stands between you and your agents</h2>
+      <div class="part__text">
+        <p>
+          cowork-deck has no account, no telemetry and no company behind it. Your code goes where
+          your agents already send it, and nowhere else.
+        </p>
+        <p>
+          That also means no servers of ours. One computer needs none. A phone and a second computer
+          connect directly or through public relays. To sync between computers you run a small server
+          yourself: <a href="/guides/own-servers/">one command, free on Cloudflare</a>.
+        </p>
+        <p>
+          The code is MIT-licensed and all of it is <a href={SITE.repo} rel="noopener">on GitHub</a>,
+          with the reason for each larger decision written down next to it.
+        </p>
       </div>
-
-      <ol class="steps">
-        <li data-step="01">
-          <strong>Install Claude Code</strong> and log in as you normally would.
-          cowork-deck runs the <code>claude</code> already on your machine.
-        </li>
-        <li data-step="02">
-          <strong>Download the app</strong> — a <code>.dmg</code> for macOS, an
-          AppImage, <code>.deb</code> or <code>.rpm</code> for Linux. Windows
-          means building from source for now.
-        </li>
-        <li data-step="03">
-          <strong>Point a workspace at a project folder.</strong> The first
-          session starts there. Everything else — accounts, boards, scenarios —
-          is optional and off until you turn it on.
-        </li>
-      </ol>
-
-      <a class="link-arrow" href="/install/">
-        The full installation guide, including the Gatekeeper note
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </a>
     </div>
   </section>
 
-  <section class="section">
+  <section class="out">
     <div class="wrap">
-      <div class="section__head">
-        <p class="eyebrow">Before you download</p>
-        <h2>Three questions worth answering first.</h2>
-      </div>
-
-      <div class="qa-list">
-        {frontFaq.map((item) => (
-          <article class="qa">
-            <h3>{item.q}</h3>
-            <p>{item.a}</p>
-          </article>
-        ))}
-      </div>
-
-      <p style="margin-top: 1.75rem">
-        <a class="link-arrow" href="/faq/">
-          Every other question
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
-      </p>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap">
-      <p class="eyebrow">Nothing to sign up for</p>
-      <h2 style="max-width: 24ch">Point it at a folder and start the first session.</h2>
-      <div class="cta-row" style="margin-top: 2rem">
+      <h2>Open a project and say what you want done</h2>
+      <div class="cta-row">
         <a class="btn btn--primary" href="/install/">Download for macOS or Linux</a>
-        <a class="btn btn--ghost" href={SITE.repo} rel="noopener">Build it from source</a>
+        <a class="btn" href="/faq/">Questions people ask</a>
       </div>
     </div>
   </section>
